@@ -1,3 +1,19 @@
+## [0.1.0](https://github.com/involvex/image-wizard-cli/compare/v0.0.5...v0.1.0) (2026-12-03)
+
+### Breaking Changes
+
+- Require only Node.js 18+ / Bun — the Python Bing backend, `postinstall` pip install, and `bing_create/` package files are removed
+
+### Features
+
+- Add native TypeScript Bing provider (`src/providers/bing.ts`): session establish, `rt=4` then `rt=3`, poll, parse TSE URLs, save JPEGs
+- Add `ImageProvider` interface (`src/providers/types.ts`) for future Cloudflare / Pollinations backends
+- Surface blocked prompt, unsupported language, out-of-boosts, and timeout errors from the provider
+
+### Tests
+
+- Add mocked `fetch` coverage for redirect + save, `rt=3` fallback, blocked prompts, and out-of-boosts
+
 ## [0.0.5](https://github.com/involvex/image-wizard-cli/compare/v0.0.4...v0.0.5) (2026-11-26)
 
 ### Security

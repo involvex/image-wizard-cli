@@ -18,9 +18,6 @@
 ## Prerequisites
 
 - **Node.js** 18+ or **Bun**
-- **Python** 3.7+ (for the Bing image generation backend)
-
-> Python dependencies (`aiofiles`, `httpx`) are installed automatically via the package `postinstall` script.
 
 ## Installation
 
@@ -59,7 +56,7 @@ image-wizard "A photo of an astronaut riding a horse on Mars"
 # With options
 image-wizard "A futuristic city at sunset" -n 4 -o ./output
 
-# Verbose Python/backend logs
+# Verbose Bing provider logs
 image-wizard "A beautiful landscape" --verbose
 ```
 
@@ -193,8 +190,7 @@ bun run test:ci
 - **CLI Framework**: Commander.js
 - **UI Library**: @clack/prompts
 - **Post-processing**: sharp
-- **Python bridge**: `child_process.spawn`
-- **Backend**: vendored `bing_create/main.py`
+- **Bing provider**: native `fetch` in `src/providers/bing.ts`
 
 ## License
 

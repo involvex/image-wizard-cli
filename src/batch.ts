@@ -1,6 +1,6 @@
+import { generateImages } from "./providers/bing";
 import config, { validateConfig } from "./config";
 import { buildSheetsForOutDir } from "./sheet";
-import { generateImages } from "./python";
 import { processAsset } from "./post";
 import * as p from "@clack/prompts";
 import color from "picocolors";

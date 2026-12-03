@@ -1,8 +1,8 @@
 import { buildSpriteSheet, buildSheetsForOutDir } from "./sheet";
 import { processAsset, getCategorySize } from "./post";
+import { generateImages } from "./providers/bing";
 import config, { validateConfig } from "./config";
 import type { ConfigSchema } from "./config";
-import { generateImages } from "./python";
 import * as p from "@clack/prompts";
 import { Command } from "commander";
 import { runBatch } from "./batch";
@@ -39,7 +39,7 @@ program
   .argument("[prompt]", "The image generation prompt")
   .option("-n, --number <num>", "Number of images to generate")
   .option("-o, --output <dir>", "Output directory")
-  .option("-v, --verbose", "Show debug output from the Python backend")
+  .option("-v, --verbose", "Show debug output from the Bing provider")
   .action(
     async (
       prompt: string | undefined,
