@@ -1,6 +1,6 @@
 {
   "name": "@involvex/image-wizard-cli",
-  "version": "0.0.5",
+  "version": "0.1.0",
   "description": "CLI to generate AI images with Bing DALL-E 3",
   "keywords": [
     "ai",
@@ -22,7 +22,6 @@
     "ai-images",
     "artificial-intelligence",
     "machine-learning",
-    "python",
     "automation",
     "terminal",
     "command-line"
@@ -47,8 +46,6 @@
   },
   "files": [
     "dist",
-    "bing_create",
-    "requirements.txt",
     "README.md",
     "LICENSE"
   ],
@@ -57,7 +54,6 @@
     "build": "bun build --target node --outfile dist/index.js --entry src/index.ts --banner '#!/usr/bin/env node' --external sharp",
     "dev": "bun run ./src/index.ts",
     "format": "prettier --write .",
-    "postinstall": "python -c \"import sys; sys.exit(0 if sys.version_info >= (3, 7) else 1)\" 2>nul || py -c \"import sys; sys.exit(0 if sys.version_info >= (3, 7) else 1)\" 2>nul || echo Python 3.7+ required && (pip install -q aiofiles httpx 2>nul || py -m pip install -q aiofiles httpx 2>nul) || exit 0",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",
     "prepublishOnly": "bun run build",
@@ -71,7 +67,6 @@
     "@clack/prompts": "1.0.0",
     "commander": "14.0.3",
     "conf": "15.0.2",
-    "execa": "9.6.1",
     "open": "11.0.0",
     "picocolors": "1.1.1",
     "sharp": "0.34.5"
