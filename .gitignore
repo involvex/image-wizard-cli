@@ -23,3 +23,5 @@ dist
 bing_create/create.py
 out/
 out-processed/
+out-*
+manifests/

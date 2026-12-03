@@ -218,6 +218,7 @@ program
   )
   .option("--delay <seconds>", "Delay between jobs in seconds", "20")
   .option("--max-per-day <n>", "Maximum number of prompts per day", "200")
+  // Commander maps --no-post → post:false (not noPost:true).
   .option("--no-post", "Skip sharp post-processing (keep raw Bing JPEG output)")
   .option(
     "--sheets",
@@ -230,7 +231,7 @@ program
         dryRun?: boolean;
         delay: string;
         maxPerDay: string;
-        noPost?: boolean;
+        post?: boolean;
         sheets?: boolean;
       },
     ) => {
@@ -238,7 +239,7 @@ program
         dryRun: options.dryRun,
         delay: parseInt(options.delay, 10) || 20,
         maxPerDay: parseInt(options.maxPerDay, 10) || 200,
-        noPost: options.noPost,
+        noPost: options.post === false,
         sheets: options.sheets,
       });
     },
